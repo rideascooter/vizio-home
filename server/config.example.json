@@ -1,0 +1,12 @@
+{
+  "tv_ip": "192.168.1.50",
+  "tv_name": "Living Room",
+  "theme": "heatwave",
+  "custom_theme": {},
+  "weather_enabled": true,
+  "weather": { "location": "auto" },
+  "grid_columns": 5,
+  "watchdog": true,
+
+  "_comment": "Copy this to config.json, or just run the setup wizard at /setup which writes it for you. theme: heatwave | midnight | paper | terminal | calm. custom_theme can override any CSS variable, e.g. {\"--accent\":\"#39ff88\"}. weather.location: \"auto\" (IP-based) or {\"lat\":39.75,\"lon\":-84.19,\"city\":\"Dayton\"}."
+}

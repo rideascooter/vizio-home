@@ -1,0 +1,22 @@
+# Local config and secrets — never commit a real pairing token or personal config
+server/config.json
+server/apps.json
+server/token.txt
+server/*.local.json
+**/PAUSE
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ESP32 / PlatformIO
+firmware/esp32/.pio/
+firmware/esp32/.vscode/
+*.bin
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

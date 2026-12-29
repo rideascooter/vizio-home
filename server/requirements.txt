@@ -1,0 +1,2 @@
+# vizio-home server uses the Python standard library only — no packages to install.
+# Requires Python 3.8 or newer.

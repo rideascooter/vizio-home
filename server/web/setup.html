@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>vizio-home setup</title>
+<style>
+  :root{--bg:#12101a;--card:#1d1a28;--line:#322c42;--fg:#f2eefb;--mut:#a69fbb;--accent:#ff6b2c;--accent2:#20e3c8;--ok:#36d07f;--bad:#ff5d6c}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg);line-height:1.5;padding:28px 18px 80px}
+  .shell{max-width:760px;margin:0 auto}
+  h1{font-size:1.7rem;margin-bottom:4px}
+  .sub{color:var(--mut);margin-bottom:22px}
+  .steps{display:flex;gap:6px;margin-bottom:22px;flex-wrap:wrap}
+  .steps .s{flex:1;min-width:90px;text-align:center;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);padding-bottom:8px;border-bottom:3px solid var(--line)}
+  .steps .s.active{color:var(--fg);border-color:var(--accent)}
+  .steps .s.done{color:var(--ok);border-color:var(--ok)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px}
+  .card h2{font-size:1.15rem;margin-bottom:6px}
+  .card p.hint{color:var(--mut);font-size:.9rem;margin-bottom:14px}
+  label{display:block;font-size:.85rem;color:var(--mut);margin:12px 0 5px}
+  input,select{width:100%;background:#15131e;border:1px solid var(--line);border-radius:10px;color:var(--fg);padding:11px 12px;font-size:1rem}
+  button{cursor:pointer;border:none;border-radius:10px;padding:11px 16px;font-size:.95rem;font-weight:600;background:var(--accent);color:#1a0d05}
+  button.ghost{background:transparent;border:1px solid var(--line);color:var(--fg)}
+  button.sec{background:var(--accent2);color:#042b26}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .msg{margin-top:12px;font-size:.9rem;padding:10px 12px;border-radius:10px;display:none}
+  .msg.show{display:block}
+  .msg.ok{background:rgba(54,208,127,.12);color:var(--ok)}
+  .msg.bad{background:rgba(255,93,108,.12);color:var(--bad)}
+  .msg.info{background:rgba(32,227,200,.1);color:var(--accent2)}
+  .applist{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+  .app{display:flex;justify-content:space-between;align-items:center;background:#15131e;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .app small{color:var(--mut);display:block}
+  .themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+  .theme{border:3px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;height:90px;display:flex;align-items:flex-end;font-weight:700;color:#fff;text-shadow:1px 1px 2px rgba(0,0,0,.6)}
+  .theme.sel{border-color:#fff;transform:scale(1.03)}
+  .nav{display:flex;justify-content:space-between;margin-top:8px}
+  .hide{display:none}
+  code{background:#15131e;padding:2px 6px;border-radius:6px;font-size:.85em}
+  .pin{font-size:2rem;font-weight:800;letter-spacing:.3em;text-align:center}
+</style>
+</head>
+<body>
+<div class="shell">
+  <h1>vizio-home setup</h1>
+  <div class="sub">Set up your custom TV home screen. Takes about 3 minutes.</div>
+
+  <div class="steps">
+    <div class="s active" data-s="0">TV</div>
+    <div class="s" data-s="1">Pair</div>
+    <div class="s" data-s="2">Apps</div>
+    <div class="s" data-s="3">Look</div>
+    <div class="s" data-s="4">Done</div>
+  </div>
+
+  <!-- 0: TV -->
+  <div class="card step" data-step="0">
+    <h2>1 &middot; Find your TV</h2>
+    <p class="hint">Your Vizio and this device must be on the same WiFi. Scan, or type the TV's IP address.</p>
+    <div class="row"><button class="sec" id="scanBtn">Scan my network</button><span id="scanState" class="hint" style="margin:0"></span></div>
+    <label>TV IP address</label>
+    <input id="tvip" placeholder="192.168.1.xxx" autocomplete="off">
+    <label>Name for this TV (shown on the launcher)</label>
+    <input id="tvname" placeholder="Living Room" autocomplete="off">
+    <div class="msg" id="m0"></div>
+    <div class="nav"><span></span><button id="n0">Next: pair &rarr;</button></div>
+  </div>
+
+  <!-- 1: Pair -->
+  <div class="card step hide" data-step="1">
+    <h2>2 &middot; Pair with the TV</h2>
+    <p class="hint">Click start — a 4-digit PIN appears on the TV. Type it here. You only do this once; the TV remembers this device.</p>
+    <div class="row"><button class="sec" id="pairStart">Show PIN on TV</button></div>
+    <div id="pinWrap" class="hide">
+      <label>Enter the PIN shown on the TV</label>
+      <input id="pin" class="pin" maxlength="8" inputmode="numeric" placeholder="----">
+      <div class="row" style="margin-top:10px"><button id="pairFinish">Pair</button></div>
+    </div>
+    <div class="msg" id="m1"></div>
+    <div class="nav"><button class="ghost" data-back>&larr; Back</button><button id="n1" disabled>Next: apps &rarr;</button></div>
+  </div>
+
+  <!-- 2: Apps -->
+  <div class="card step hide" data-step="2">
+    <h2>3 &middot; Add your apps</h2>
+    <p class="hint">SmartCast can't list your apps, so we learn them: on the TV remote, open an app (Netflix, YouTube, etc.), then click <b>Capture</b> and give it a name. Repeat for each app you want on the launcher.</p>
+    <div class="row">
+      <button class="sec" id="captureBtn">Capture app open on TV now</button>
+    </div>
+    <div id="capWrap" class="hide">
+      <label>Name this app</label>
+      <div class="row"><input id="capName" placeholder="Netflix" style="flex:1"><button id="capSave">Add</button></div>
+      <div class="hint" id="capInfo" style="margin-top:6px"></div>
+    </div>
+    <div class="applist" id="appList"></div>
+    <div class="msg" id="m2"></div>
+    <div class="nav"><button class="ghost" data-back>&larr; Back</button><button id="n2">Next: look &rarr;</button></div>
+  </div>
+
+  <!-- 3: Look -->
+  <div class="card step hide" data-step="3">
+    <h2>4 &middot; Choose the look</h2>
+    <p class="hint">Pick a theme. You can change it anytime by reopening this page.</p>
+    <div class="themes" id="themes"></div>
+    <label style="margin-top:16px">Accent color (optional override)</label>
+    <input type="color" id="accent" value="#ffd23f" style="width:80px;height:44px;padding:4px">
+    <label><input type="checkbox" id="wxOn" checked style="width:auto;display:inline;margin-right:8px">Show local weather</label>
+    <label>Grid columns</label>
+    <select id="cols"><option>3</option><option>4</option><option selected>5</option><option>6</option></select>
+    <div class="nav"><button class="ghost" data-back>&larr; Back</button><button id="n3">Finish &rarr;</button></div>
+  </div>
+
+  <!-- 4: Done -->
+  <div class="card step hide" data-step="4">
+    <h2>5 &middot; All set</h2>
+    <p class="hint">Your config is saved and the launcher is live on the TV. The watchdog will keep it up whenever the TV returns to the SmartCast home screen.</p>
+    <div class="msg ok show" id="doneMsg">Launched. If the TV didn't switch, click relaunch below.</div>
+    <div class="row">
+      <button class="sec" id="relaunch">Relaunch on TV</button>
+      <button class="ghost" id="openLauncher">Preview launcher here</button>
+    </div>
+    <p class="hint" style="margin-top:14px">To make this permanent (auto-start on boot), see the install guide for your device: Computer, Raspberry Pi, or ESP32.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var step=0, apps=[], captured=null, theme="heatwave";
+  var THEME_SWATCH={
+    heatwave:"linear-gradient(150deg,#2a0f4c,#d33a4a,#ff6b2c)",
+    midnight:"linear-gradient(150deg,#0b1020,#121a33)",
+    paper:"linear-gradient(150deg,#f4f1ea,#e9e2d2)",
+    terminal:"linear-gradient(150deg,#001006,#00140a)",
+    calm:"linear-gradient(150deg,#1f3a5f,#4a9b8e)"
+  };
+  function $(id){return document.getElementById(id);}
+  function msg(el,txt,kind){el=$(el);el.textContent=txt;el.className='msg show '+(kind||'info');}
+  function api(path,opts){return fetch(path,opts).then(function(r){return r.json();});}
+  function show(n){
+    step=n;
+    document.querySelectorAll('.step').forEach(function(s){s.classList.toggle('hide', +s.dataset.step!==n);});
+    document.querySelectorAll('.steps .s').forEach(function(s){
+      var i=+s.dataset.s; s.classList.toggle('active',i===n); s.classList.toggle('done',i<n);
+    });
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll('[data-back]').forEach(function(b){b.onclick=function(){show(step-1);};});
+
+  // Step 0: discover
+  $('scanBtn').onclick=function(){
+    $('scanState').textContent='scanning…';
+    api('/api/discover').then(function(d){
+      if(d&&d.tvs&&d.tvs.length){ $('tvip').value=d.tvs[0].ip; if(d.tvs[0].name)$('tvname').value=d.tvs[0].name;
+        $('scanState').textContent='found '+d.tvs.length+' TV(s)'; }
+      else $('scanState').textContent='none found — enter IP manually';
+    }).catch(function(){$('scanState').textContent='scan failed — enter IP manually';});
+  };
+  $('n0').onclick=function(){
+    var ip=$('tvip').value.trim(); if(!ip){msg('m0','Enter the TV IP or scan.','bad');return;}
+    api('/api/config',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({tv_ip:ip,tv_name:$('tvname').value.trim()||'My TV'})})
+      .then(function(){show(1);}).catch(function(){msg('m0','Could not save.','bad');});
+  };
+
+  // Step 1: pair
+  $('pairStart').onclick=function(){
+    msg('m1','Asking the TV to show a PIN…','info');
+    api('/api/pair/start',{method:'POST'}).then(function(d){
+      if(d&&d.ok){$('pinWrap').classList.remove('hide'); msg('m1','A PIN should be on the TV now. Type it below.','ok');}
+      else msg('m1','Pairing start failed: '+((d&&d.error)||'unknown')+'. Is the IP right and the TV on?','bad');
+    }).catch(function(){msg('m1','Could not reach the TV.','bad');});
+  };
+  $('pairFinish').onclick=function(){
+    var pin=$('pin').value.trim(); if(!pin){msg('m1','Enter the PIN.','bad');return;}
+    api('/api/pair/finish',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:pin})})
+      .then(function(d){ if(d&&d.ok){msg('m1','Paired! The TV trusts this device now.','ok');$('n1').disabled=false;}
+        else msg('m1','Pairing failed: '+((d&&d.error)||'wrong PIN?'),'bad'); })
+      .catch(function(){msg('m1','Pairing request failed.','bad');});
+  };
+  $('n1').onclick=function(){loadApps();show(2);};
+
+  // Step 2: apps
+  function loadApps(){ api('/api/apps').then(function(d){apps=(d&&d.apps)||[];renderApps();}); }
+  function renderApps(){
+    var box=$('appList'); box.innerHTML='';
+    apps.forEach(function(a,i){
+      var d=document.createElement('div'); d.className='app';
+      d.innerHTML='<div><b>'+a.name+'</b><small>ns '+a.ns+' &middot; id '+a.id+(a.msg?' &middot; url':'')+'</small></div>';
+      var rm=document.createElement('button'); rm.className='ghost'; rm.textContent='Remove';
+      rm.onclick=function(){apps.splice(i,1);saveApps();renderApps();};
+      d.appendChild(rm); box.appendChild(d);
+    });
+  }
+  function saveApps(){ return api('/api/apps',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({apps:apps})}); }
+  $('captureBtn').onclick=function(){
+    msg('m2','Reading what\u2019s open on the TV…','info');
+    api('/api/current').then(function(d){
+      if(d&&d.ok&&d.app){ captured=d.app; $('capWrap').classList.remove('hide');
+        $('capInfo').textContent='Captured: namespace '+d.app.ns+', id '+d.app.id+(d.app.msg?' (web app)':'');
+        msg('m2','Got it — name the app and click Add.','ok'); }
+      else msg('m2','Couldn\u2019t read an app. Open one on the TV first (not the SmartCast home).','bad');
+    }).catch(function(){msg('m2','Could not reach the TV.','bad');});
+  };
+  $('capSave').onclick=function(){
+    var nm=$('capName').value.trim(); if(!nm||!captured){msg('m2','Enter a name.','bad');return;}
+    var pal=[['#ff2e7e','#7a1860'],['#20e3c8','#0b6e6e'],['#ffd23f','#d9830f'],['#6a8cff','#2a3a8f'],['#b36bff','#4a1f7a']];
+    var c=pal[apps.length%pal.length];
+    apps.push({name:nm,ns:captured.ns,id:captured.id,msg:captured.msg||'',c1:c[0],c2:c[1]});
+    captured=null; $('capName').value=''; $('capWrap').classList.add('hide');
+    saveApps().then(renderApps); msg('m2','Added '+nm+'.','ok');
+  };
+  $('n2').onclick=function(){show(3);};
+
+  // Step 3: look
+  (function themes(){
+    var box=$('themes');
+    Object.keys(THEME_SWATCH).forEach(function(k){
+      var d=document.createElement('div'); d.className='theme'+(k===theme?' sel':''); d.style.background=THEME_SWATCH[k];
+      d.textContent=k.charAt(0).toUpperCase()+k.slice(1); d.dataset.k=k;
+      d.onclick=function(){theme=k;document.querySelectorAll('.theme').forEach(function(t){t.classList.toggle('sel',t.dataset.k===k);});};
+      box.appendChild(d);
+    });
+  })();
+  $('n3').onclick=function(){
+    var custom={}; var acc=$('accent').value;
+    if(acc) custom['--accent']=acc;
+    api('/api/config',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      theme:theme, custom_theme:custom, weather_enabled:$('wxOn').checked, grid_columns:+$('cols').value
+    })}).then(function(){ return api('/api/launch_home',{method:'POST'}); })
+      .then(function(){show(4);}).catch(function(){show(4);});
+  };
+
+  // Step 4
+  $('relaunch').onclick=function(){api('/api/launch_home',{method:'POST'}).then(function(){msg('doneMsg','Relaunched on TV.','ok');});};
+  $('openLauncher').onclick=function(){window.open('/','_blank');};
+
+  // preload config
+  api('/api/config').then(function(c){ if(c){ if(c.tv_ip)$('tvip').value=c.tv_ip; if(c.tv_name)$('tvname').value=c.tv_name;
+    if(c.theme)theme=c.theme; } }).catch(function(){});
+})();
+</script>
+</body>
+</html>

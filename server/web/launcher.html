@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>vizio-home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="fontlink" href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  /* Theme variables are injected onto :root at runtime from the chosen theme. */
+  :root{
+    --bg1:#2a0f4c; --bg2:#7a1860; --bg3:#d33a4a; --bg4:#ff6b2c;
+    --ink:#140821; --fg:#fff4e6; --accent:#ffd23f; --accent2:#20e3c8;
+    --tileshadow:rgba(20,8,33,.5); --display:"Bungee"; --body:"Space Grotesk";
+    --radius:20px; --tileborder:4px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;width:100%;overflow:hidden}
+  body{
+    font-family:var(--body),system-ui,sans-serif; color:var(--fg);
+    height:100vh;width:100vw;position:relative;
+    background:linear-gradient(160deg,var(--bg1) 0%,var(--bg2) 38%,var(--bg3) 68%,var(--bg4) 100%);
+  }
+  /* optional heatwave sunlike glow + sun, toggled by [data-decor="memphis"] */
+  body[data-decor="memphis"]{
+    background:
+      radial-gradient(1200px 700px at 78% -8%, rgba(255,210,63,.55), transparent 55%),
+      radial-gradient(1100px 800px at 12% 115%, rgba(32,227,200,.35), transparent 55%),
+      linear-gradient(160deg,var(--bg1) 0%,var(--bg2) 38%,var(--bg3) 68%,var(--bg4) 100%);
+  }
+  .sun{display:none}
+  body[data-decor="memphis"] .sun{display:block;position:absolute;top:8vh;right:9vw;width:26vw;height:26vw;border-radius:50%;
+    background:linear-gradient(var(--accent),#ff5f6d);z-index:0;box-shadow:0 0 90px rgba(255,120,80,.6)}
+  body[data-decor="memphis"] .sun::after{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;
+    background:repeating-linear-gradient(var(--bg1) 0 10px, transparent 10px 22px);border-bottom-left-radius:50%;border-bottom-right-radius:50%}
+  .shape{display:none}
+  body[data-decor="memphis"] .shape{display:block;position:absolute;z-index:0;opacity:.9}
+  .zig{width:120px;height:40px;background:linear-gradient(135deg,var(--accent2) 25%,transparent 25%) -20px 0,linear-gradient(225deg,var(--accent2) 25%,transparent 25%) -20px 0;background-size:40px 40px;background-repeat:repeat-x}
+  .ring{width:70px;height:70px;border-radius:50%;border:9px solid var(--accent2);opacity:.75}
+  .tri{width:0;height:0;border-left:26px solid transparent;border-right:26px solid transparent;border-bottom:44px solid var(--accent2)}
+
+  .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;padding:4.2vh 4.6vw}
+  header{display:flex;justify-content:space-between;align-items:flex-start}
+  .hello{font-family:var(--display),var(--body),sans-serif;font-size:2.1vw;letter-spacing:.04em;text-shadow:3px 3px 0 var(--ink);color:#fff}
+  .clock{font-family:var(--display),var(--body),sans-serif;font-size:6.6vw;line-height:.95;margin-top:.4vh;color:var(--accent);text-shadow:5px 5px 0 var(--ink)}
+  .date{font-size:1.5vw;font-weight:700;opacity:.92;margin-top:.6vh;text-shadow:2px 2px 0 var(--ink)}
+  .wx{min-width:17vw;background:rgba(0,0,0,.30);border:var(--tileborder) solid var(--ink);border-radius:22px;padding:1.6vh 1.6vw;box-shadow:8px 8px 0 var(--tileshadow)}
+  .wx.hidden{display:none}
+  .wx .top{display:flex;align-items:center;gap:1vw}
+  .wx .emoji{font-size:3.4vw;line-height:1}
+  .wx .temp{font-family:var(--display),var(--body),sans-serif;font-size:3.4vw;color:#fff;text-shadow:3px 3px 0 var(--ink)}
+  .wx .cond{font-weight:700;font-size:1.25vw;margin-top:.4vh;opacity:.95}
+  .wx .city{font-size:1.05vw;opacity:.7;text-transform:uppercase;letter-spacing:.12em;margin-top:.2vh}
+  .label{font-family:var(--display),var(--body),sans-serif;font-size:1.5vw;margin:2.6vh 0 1.3vh;color:#fff;text-shadow:3px 3px 0 var(--ink)}
+  .label span{color:var(--accent2)}
+  .grid{display:grid;gap:1.7vw;flex:1;align-content:start}
+  .tile{position:relative;aspect-ratio:16/10;border-radius:var(--radius);border:var(--tileborder) solid var(--ink);
+    background:linear-gradient(150deg,var(--a),var(--b));cursor:pointer;overflow:hidden;box-shadow:7px 7px 0 var(--tileshadow);
+    transition:transform .14s ease, box-shadow .14s ease;display:flex;align-items:flex-end;padding:1.1vw}
+  .tile::before{content:"";position:absolute;top:-30%;right:-12%;width:60%;height:120%;background:rgba(255,255,255,.14);transform:rotate(18deg)}
+  .tile .nm{position:relative;font-family:var(--display),var(--body),sans-serif;font-size:1.5vw;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.6);line-height:1.02}
+  .tile.focus{transform:translate(-3px,-6px) scale(1.06);box-shadow:12px 14px 0 var(--tileshadow);outline:5px solid var(--accent);outline-offset:3px;z-index:3}
+  footer{display:flex;justify-content:space-between;align-items:center;margin-top:1.6vh;font-size:1.1vw;font-weight:700;opacity:.8}
+  .pill{background:rgba(0,0,0,.28);border:3px solid var(--ink);border-radius:999px;padding:.5vh 1vw}
+  #ov{position:fixed;inset:0;z-index:9;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.78)}
+  #ov .box{font-family:var(--display),var(--body),sans-serif;font-size:3vw;color:var(--accent);text-shadow:4px 4px 0 var(--ink);text-align:center}
+  #empty{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8vw;z-index:5}
+  #empty h2{font-family:var(--display),var(--body),sans-serif;font-size:3vw;margin-bottom:1vh}
+  #empty p{font-size:1.4vw;opacity:.9;max-width:60vw}
+</style>
+</head>
+<body>
+  <div class="sun"></div>
+  <div class="shape zig" style="top:6vh;left:6vw;transform:rotate(-8deg)"></div>
+  <div class="shape ring" style="top:62vh;right:8vw"></div>
+  <div class="shape tri" style="top:70vh;left:30vw;transform:rotate(16deg)"></div>
+
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="hello" id="hello">HELLO</div>
+        <div class="clock" id="clock">--:--</div>
+        <div class="date" id="date"></div>
+      </div>
+      <div class="wx hidden" id="wx">
+        <div class="top"><div class="emoji" id="wxIcon">\u23F3</div><div class="temp" id="wxTemp">--\u00B0</div></div>
+        <div class="cond" id="wxCond"></div>
+        <div class="city" id="wxCity"></div>
+      </div>
+    </header>
+    <div class="label" id="appsLabel">YOUR <span>APPS</span></div>
+    <div class="grid" id="grid"></div>
+    <footer>
+      <div class="pill">\u2b05 \u2b06 \u2b07 \u27a1 move &nbsp;&bull;&nbsp; OK to launch</div>
+      <div class="pill" id="statePill">vizio-home</div>
+    </footer>
+  </div>
+
+  <div id="ov"><div class="box" id="ovName">LAUNCHING</div></div>
+  <div id="empty">
+    <h2>No apps yet</h2>
+    <p>Open the setup page on the device running vizio-home (its address, port 8777, path /setup) to pair your TV and add apps.</p>
+  </div>
+
+<script>
+(function(){
+  "use strict";
+  var THEMES = {
+    heatwave: { decor:"memphis", font:"Bungee", vars:{
+      "--bg1":"#2a0f4c","--bg2":"#7a1860","--bg3":"#d33a4a","--bg4":"#ff6b2c",
+      "--ink":"#140821","--fg":"#fff4e6","--accent":"#ffd23f","--accent2":"#20e3c8","--display":"Bungee"} },
+    midnight: { decor:"none", font:"Space Grotesk", vars:{
+      "--bg1":"#0b1020","--bg2":"#121a33","--bg3":"#0d1428","--bg4":"#070a16",
+      "--ink":"#05070f","--fg":"#eaf0ff","--accent":"#5aa0ff","--accent2":"#7cf0d0","--display":"Space Grotesk"} },
+    paper: { decor:"none", font:"Space Grotesk", vars:{
+      "--bg1":"#f4f1ea","--bg2":"#efe9dc","--bg3":"#e9e2d2","--bg4":"#f7f4ee",
+      "--ink":"#2b2a26","--fg":"#23221e","--accent":"#e4572e","--accent2":"#2a9d8f","--display":"Space Grotesk","--tileshadow":"rgba(43,42,38,.25)"} },
+    terminal: { decor:"none", font:"Space Grotesk", vars:{
+      "--bg1":"#001006","--bg2":"#001b0b","--bg3":"#00140a","--bg4":"#000d05",
+      "--ink":"#00120a","--fg":"#9dffc2","--accent":"#39ff88","--accent2":"#19c56a","--display":"Space Grotesk","--radius":"8px"} },
+    calm: { decor:"none", font:"Space Grotesk", vars:{
+      "--bg1":"#1f3a5f","--bg2":"#2c5f7c","--bg3":"#3a7d7b","--bg4":"#4a9b8e",
+      "--ink":"#0f2338","--fg":"#f0f7f5","--accent":"#ffd89b","--accent2":"#a8e6cf","--display":"Space Grotesk"} }
+  };
+  var FONTS = {
+    "Bungee":"https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@500;700&display=swap",
+    "Space Grotesk":"https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap"
+  };
+  function applyTheme(name, custom){
+    var t = THEMES[name] || THEMES.heatwave;
+    var vars = Object.assign({}, t.vars, (custom||{}));
+    for(var k in vars){ document.documentElement.style.setProperty(k, vars[k]); }
+    document.body.setAttribute("data-decor", (custom&&custom.decor) || t.decor);
+    var font = (custom&&custom["--display"]) || t.font;
+    if(FONTS[font]) document.getElementById("fontlink").href = FONTS[font];
+  }
+
+  var grid=document.getElementById('grid'), tiles=[], idx=0, cols=5, apps=[];
+  function pad(n){return (n<10?'0':'')+n;}
+  function tick(){
+    var n=new Date(), h=n.getHours(), m=n.getMinutes();
+    var ap=h>=12?'PM':'AM', h12=((h+11)%12)+1;
+    document.getElementById('clock').textContent=h12+':'+pad(m)+' '+ap;
+    document.getElementById('date').textContent=n.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+    document.getElementById('hello').textContent=h<12?'GOOD MORNING':h<17?'GOOD AFTERNOON':'GOOD EVENING';
+  }
+  function weather(){
+    fetch('/api/weather').then(function(r){return r.json();}).then(function(w){
+      var box=document.getElementById('wx');
+      if(!w||!w.ok){ box.classList.add('hidden'); return; }
+      box.classList.remove('hidden');
+      document.getElementById('wxIcon').textContent=w.icon||'\u2600\uFE0F';
+      document.getElementById('wxTemp').textContent=w.temp+'\u00B0';
+      document.getElementById('wxCond').textContent=w.label||'';
+      document.getElementById('wxCity').textContent=w.city||'';
+    }).catch(function(){});
+  }
+  function focusTile(i){
+    if(!tiles.length)return;
+    if(i<0)i=0; if(i>=tiles.length)i=tiles.length-1;
+    if(tiles[idx])tiles[idx].classList.remove('focus');
+    idx=i; tiles[idx].classList.add('focus'); tiles[idx].scrollIntoView({block:'nearest'});
+  }
+  function launch(app){
+    var ov=document.getElementById('ov');
+    document.getElementById('ovName').textContent='LAUNCHING '+app.name.toUpperCase();
+    ov.style.display='flex';
+    var q='/api/launch?ns='+encodeURIComponent(app.ns)+'&id='+encodeURIComponent(app.id)+'&msg='+encodeURIComponent(app.msg||'');
+    fetch(q).catch(function(){}).then(function(){ setTimeout(function(){ov.style.display='none';},2600); });
+  }
+  function build(list){
+    apps=list||[]; grid.innerHTML=''; tiles=[];
+    document.getElementById('empty').style.display = apps.length ? 'none' : 'flex';
+    apps.forEach(function(app){
+      var t=document.createElement('div'); t.className='tile';
+      t.style.setProperty('--a',app.c1||'#ff2e7e'); t.style.setProperty('--b',app.c2||'#7a1860');
+      t.innerHTML='<div class="nm">'+app.name+'</div>';
+      t.addEventListener('click',function(){launch(app);});
+      grid.appendChild(t); tiles.push(t);
+    });
+    if(tiles.length){
+      var top0=tiles[0].offsetTop,c=0;
+      for(var i=0;i<tiles.length;i++){ if(tiles[i].offsetTop===top0)c++; else break; }
+      cols=Math.max(1,c);
+    }
+    focusTile(0);
+  }
+  document.addEventListener('keydown',function(e){
+    var c=e.keyCode;
+    if(e.key==='ArrowRight'||c===39){focusTile(idx+1);e.preventDefault();}
+    else if(e.key==='ArrowLeft'||c===37){focusTile(idx-1);e.preventDefault();}
+    else if(e.key==='ArrowDown'||c===40){focusTile(idx+cols);e.preventDefault();}
+    else if(e.key==='ArrowUp'||c===38){focusTile(idx-cols);e.preventDefault();}
+    else if(e.key==='Enter'||c===13){ if(apps[idx])launch(apps[idx]); e.preventDefault();}
+  });
+  function loadConfig(){
+    fetch('/api/config').then(function(r){return r.json();}).then(function(cfg){
+      cfg=cfg||{};
+      applyTheme(cfg.theme||'heatwave', cfg.custom_theme);
+      document.getElementById('statePill').textContent=cfg.tv_name||'vizio-home';
+      grid.style.gridTemplateColumns='repeat('+(cfg.grid_columns||5)+',1fr)';
+      if(cfg.weather_enabled===false){ document.getElementById('wx').classList.add('hidden'); }
+      else { weather(); }
+    }).catch(function(){ applyTheme('heatwave'); grid.style.gridTemplateColumns='repeat(5,1fr)'; weather(); });
+  }
+  function loadApps(){
+    fetch('/api/apps').then(function(r){return r.json();}).then(function(d){ build((d&&d.apps)||[]); }).catch(function(){ build([]); });
+  }
+  applyTheme('heatwave');
+  grid.style.gridTemplateColumns='repeat(5,1fr)';
+  tick(); setInterval(tick,1000);
+  loadConfig(); setInterval(weather,600000);
+  loadApps(); setInterval(loadApps,60000);
+})();
+</script>
+</body>
+</html>

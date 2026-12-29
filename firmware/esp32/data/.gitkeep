@@ -1,0 +1,2 @@
+This folder receives launcher.html and setup.html (copied from ../../server/web
+by prepare_data.py at build time) and is flashed to LittleFS with `pio run -t uploadfs`.

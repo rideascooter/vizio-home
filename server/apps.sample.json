@@ -1,0 +1,14 @@
+{
+  "_comment": "Starter app launch descriptors for Vizio SmartCast. Copy to apps.json or let the setup wizard build it by capturing apps from your own TV. ns = NAME_SPACE, id = APP_ID. Apps with a 'msg' are hosted web apps whose URL can vary by TV model/region, so capture those on your own TV if a tile misbehaves. c1/c2 are the tile gradient colors.",
+  "apps": [
+    { "name": "YouTube",    "ns": 5, "id": "1",  "msg": "", "c1": "#ff2e2e", "c2": "#7a0000" },
+    { "name": "Prime Video","ns": 3, "id": "3",  "msg": "", "c1": "#00a8e1", "c2": "#013b57" },
+    { "name": "Apple TV",   "ns": 3, "id": "4",  "msg": "", "c1": "#111111", "c2": "#444444" },
+    { "name": "Disney+",    "ns": 4, "id": "75", "msg": "https://cd-dmgz.bamgrid.com/bbd/vizio_tv/index.html", "c1": "#1f3d8f", "c2": "#0a1a4a" },
+    { "name": "Pluto TV",   "ns": 4, "id": "65", "msg": "https://smartcast.pluto.tv", "c1": "#ffd400", "c2": "#8a6d00" },
+    { "name": "WatchFree+", "ns": 4, "id": "145","msg": "https://ui.sctv.prod.smartcasttv.com/watchfreeplus/avod/entry/entrypoint.html", "c1": "#00c389", "c2": "#004d36" },
+    { "name": "ESPN",       "ns": 4, "id": "669","msg": "https://a.espncdn.com/lrd/deploy/bbd/prod/vizio/index.html", "c1": "#d50000", "c2": "#5a0000" },
+
+    { "name": "Local Web App (example)", "ns": 4, "id": "3001", "msg": "http://SELF/", "c1": "#20e3c8", "c2": "#0b6e6e" }
+  ]
+}
