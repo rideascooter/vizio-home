@@ -6,10 +6,7 @@ Vizio SmartCast TVs can't be rooted or debloated, and they won't run apps off a 
 
 Nothing on the TV is modified, rooted, or voided. Everything runs on a separate device on your WiFi, and it's fully reversible — unplug the device and the TV is exactly as it was.
 
-<!-- Add a screenshot of your launcher here once you have one:
-     drop the image at docs/img/before-after.png and uncomment the line below.
-![vizio-home launcher: before SmartCast home vs. after custom launcher](docs/img/before-after.png)
--->
+![The vizio-home launcher — your apps, a clock, and local weather, shown in the Heatwave theme](docs/img/launcher-heatwave.jpg)
 
 ---
 
@@ -59,8 +56,12 @@ You don't edit JSON by hand (unless you want to). The wizard walks you through:
 - **Find the TV** — scans your network for SmartCast TVs.
 - **Pair** — a PIN appears on the TV; you type it in once.
 - **Pick your apps** — open an app on the TV with the remote and the wizard captures how to launch it. (SmartCast has no "list my apps" API, so apps are learned, not listed. A starter list of common ones is included.)
-- **Choose a look** — pick a theme (Heatwave, Midnight, Paper, Terminal, Calm…), tweak colors/accent, toggle the clock and weather.
+- **Choose a look** — pick a theme (Heatwave, Midnight, Paper, Terminal, Calm) **or build your own** with live color, font, and corner controls; toggle the clock and weather.
 - **Done** — it writes your config and launches. Change anything later by reopening the wizard.
+
+![The setup wizard's "Choose the look" step, with theme presets and a Custom option](docs/img/setup-wizard.jpg)
+
+![The built-in custom theme builder — live color, font, and corner controls with an instant preview](docs/img/theme-builder.jpg)
 
 ---
 
@@ -73,6 +74,12 @@ Themes live in [`server/web/launcher.html`](server/web/launcher.html) and are ch
 - **Paper** — bright, minimal, light.
 - **Terminal** — retro green-on-black.
 - **Calm** — soft nature gradients.
+
+…and a **Custom** builder in the setup wizard for your own colors, font, and corners.
+
+| Midnight | Paper |
+|---|---|
+| ![Midnight theme — clean dark with a cool blue clock](docs/img/launcher-midnight.jpg) | ![Paper theme — bright, minimal light mode](docs/img/launcher-paper.jpg) |
 
 Full theming guide (custom colors, fonts, wallpapers): [docs/themes.md](docs/themes.md).
 

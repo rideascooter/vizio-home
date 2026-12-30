@@ -15,6 +15,8 @@ On the **Look** step of setup, pick the **Custom** tile. A builder appears with 
 
 The preview updates as you change each control; your choices are saved to `custom_theme` in config when you click **Finish**, and the same look is served to the TV on every device type (computer, Pi, ESP32). Reopen `/setup` any time to adjust it — your settings are reloaded into the builder.
 
+![The custom theme builder with live color, font, and corner controls and an instant preview](img/theme-builder.jpg)
+
 ## Built-in themes
 Set `"theme"` in config (or pick it in setup):
 
