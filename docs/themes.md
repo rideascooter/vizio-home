@@ -1,6 +1,19 @@
 # Theming the launcher
 
-The launcher's look is driven by your config and a set of built-in themes. You can pick a theme in the setup wizard, override individual colors, or write your own.
+The launcher's look is driven by your config and a set of built-in themes. You can pick a built-in theme in the setup wizard, **build your own theme right in the wizard** (no code), tweak individual colors, or hand-write a theme in config.
+
+## Build your own in the wizard (easiest)
+On the **Look** step of setup, pick the **Custom** tile. A builder appears with live-preview controls:
+
+- **Background top / bottom** — the launcher blends a 4-stop gradient between these two colors.
+- **Primary accent** — the clock and the focus outline.
+- **Secondary accent** — labels and decorative shapes.
+- **Text** and **Outline & shadow** — body text and the hard drop-shadow/border color.
+- **Headline font** — Bungee (bold display) or Space Grotesk (clean).
+- **Corners** — Sharp, Rounded, or Pill tile corners.
+- **Retro shapes & sun** — toggles the Heatwave-style Memphis decor.
+
+The preview updates as you change each control; your choices are saved to `custom_theme` in config when you click **Finish**, and the same look is served to the TV on every device type (computer, Pi, ESP32). Reopen `/setup` any time to adjust it — your settings are reloaded into the builder.
 
 ## Built-in themes
 Set `"theme"` in config (or pick it in setup):
@@ -13,8 +26,8 @@ Set `"theme"` in config (or pick it in setup):
 | `terminal` | retro green-on-black, sharp corners |
 | `calm` | soft teal/sand nature gradient |
 
-## Quick overrides (no code)
-`custom_theme` overrides any CSS variable on top of the chosen theme. Example config:
+## Hand-editing a theme in config
+The wizard writes the same `custom_theme` object you can also edit by hand. `custom_theme` overrides any CSS variable on top of the chosen theme. Example config:
 
 ```json
 {

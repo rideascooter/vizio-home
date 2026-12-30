@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>vizio-home setup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
   :root{--bg:#12101a;--card:#1d1a28;--line:#322c42;--fg:#f2eefb;--mut:#a69fbb;--accent:#ff6b2c;--accent2:#20e3c8;--ok:#36d07f;--bad:#ff5d6c}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -40,6 +43,26 @@
   .hide{display:none}
   code{background:#15131e;padding:2px 6px;border-radius:6px;font-size:.85em}
   .pin{font-size:2rem;font-weight:800;letter-spacing:.3em;text-align:center}
+  .custompanel{margin-top:14px}
+  .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:10px}
+  @media(max-width:520px){.cgrid{grid-template-columns:1fr}}
+  .cf{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#15131e;border:1px solid var(--line);border-radius:10px;padding:8px 11px}
+  .cf label{margin:0;color:var(--fg);font-size:.82rem}
+  .cf input.cc{width:50px;min-width:50px;height:34px;padding:3px;border-radius:8px}
+  .cf select{width:auto;flex:0 0 auto;padding:7px 8px;font-size:.85rem}
+  .prev{position:relative;overflow:hidden;height:162px;border-radius:12px;border:1px solid var(--line);padding:14px;margin-top:14px;
+    background:linear-gradient(160deg,var(--bg1,#2a0f4c),var(--bg2,#7a1860),var(--bg3,#d33a4a),var(--bg4,#ff6b2c))}
+  .prev[data-decor="memphis"]{background:
+    radial-gradient(520px 320px at 82% -22%,rgba(255,210,63,.5),transparent 60%),
+    linear-gradient(160deg,var(--bg1,#2a0f4c),var(--bg2,#7a1860),var(--bg3,#d33a4a),var(--bg4,#ff6b2c))}
+  .prev .pvClock{font-family:var(--display,'Bungee'),system-ui,sans-serif;font-size:2rem;line-height:1;color:var(--accent,#ffd23f);text-shadow:3px 3px 0 var(--ink,#140821)}
+  .prev .pvLabel{font-family:var(--display,'Bungee'),system-ui,sans-serif;font-size:.85rem;color:var(--fg,#fff);text-shadow:2px 2px 0 var(--ink,#140821);margin:8px 0 10px}
+  .prev .pvLabel b{color:var(--accent2,#20e3c8)}
+  .prev .pvTiles{display:flex;gap:8px}
+  .prev .pvTiles span{flex:1;height:48px;border-radius:var(--radius,20px);border:3px solid var(--ink,#140821);box-shadow:4px 4px 0 var(--tileshadow,rgba(20,8,33,.5))}
+  .prev .pvTiles span:nth-child(1){background:linear-gradient(150deg,#ff2e7e,#7a1860)}
+  .prev .pvTiles span:nth-child(2){background:linear-gradient(150deg,#20e3c8,#0b6e6e)}
+  .prev .pvTiles span:nth-child(3){background:linear-gradient(150deg,#ffd23f,#d9830f)}
 </style>
 </head>
 <body>
@@ -104,8 +127,31 @@
     <h2>4 &middot; Choose the look</h2>
     <p class="hint">Pick a theme. You can change it anytime by reopening this page.</p>
     <div class="themes" id="themes"></div>
-    <label style="margin-top:16px">Accent color (optional override)</label>
-    <input type="color" id="accent" value="#ffd23f" style="width:80px;height:44px;padding:4px">
+
+    <div id="customPanel" class="custompanel hide">
+      <p class="hint" style="margin:0">Design your own look. The preview updates live; it's saved when you click Finish.</p>
+      <div class="cgrid">
+        <div class="cf"><label for="cBgA">Background top</label><input type="color" class="cc" id="cBgA" value="#2a0f4c"></div>
+        <div class="cf"><label for="cBgB">Background bottom</label><input type="color" class="cc" id="cBgB" value="#ff6b2c"></div>
+        <div class="cf"><label for="cAccent">Primary accent</label><input type="color" class="cc" id="cAccent" value="#ffd23f"></div>
+        <div class="cf"><label for="cAccent2">Secondary accent</label><input type="color" class="cc" id="cAccent2" value="#20e3c8"></div>
+        <div class="cf"><label for="cFg">Text</label><input type="color" class="cc" id="cFg" value="#fff4e6"></div>
+        <div class="cf"><label for="cInk">Outline &amp; shadow</label><input type="color" class="cc" id="cInk" value="#140821"></div>
+        <div class="cf"><label for="cFont">Headline font</label><select id="cFont"><option value="Bungee">Bungee (bold)</option><option value="Space Grotesk">Space Grotesk (clean)</option></select></div>
+        <div class="cf"><label for="cRadius">Corners</label><select id="cRadius"><option value="6px">Sharp</option><option value="20px" selected>Rounded</option><option value="34px">Pill</option></select></div>
+      </div>
+      <label style="margin-top:12px"><input type="checkbox" id="cDecor" style="width:auto;display:inline;margin-right:8px">Retro shapes &amp; sun (Heatwave-style decor)</label>
+      <div id="cPrev" class="prev" data-decor="none">
+        <div class="pvClock">7:21 PM</div>
+        <div class="pvLabel">YOUR <b>APPS</b></div>
+        <div class="pvTiles"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+
+    <div id="accentWrap">
+      <label style="margin-top:16px">Accent color (optional override)</label>
+      <input type="color" id="accent" value="#ffd23f" style="width:80px;height:44px;padding:4px">
+    </div>
     <label><input type="checkbox" id="wxOn" checked style="width:auto;display:inline;margin-right:8px">Show local weather</label>
     <label>Grid columns</label>
     <select id="cols"><option>3</option><option>4</option><option selected>5</option><option>6</option></select>
@@ -134,7 +180,8 @@
     midnight:"linear-gradient(150deg,#0b1020,#121a33)",
     paper:"linear-gradient(150deg,#f4f1ea,#e9e2d2)",
     terminal:"linear-gradient(150deg,#001006,#00140a)",
-    calm:"linear-gradient(150deg,#1f3a5f,#4a9b8e)"
+    calm:"linear-gradient(150deg,#1f3a5f,#4a9b8e)",
+    custom:"conic-gradient(from 210deg,#ff6b2c,#ffd23f,#20e3c8,#6a8cff,#b36bff,#ff2e7e,#ff6b2c)"
   };
   function $(id){return document.getElementById(id);}
   function msg(el,txt,kind){el=$(el);el.textContent=txt;el.className='msg show '+(kind||'info');}
@@ -215,21 +262,59 @@
   $('n2').onclick=function(){show(3);};
 
   // Step 3: look
+  function selectTheme(k){
+    theme=k;
+    document.querySelectorAll('.theme').forEach(function(t){t.classList.toggle('sel',t.dataset.k===k);});
+    $('customPanel').classList.toggle('hide', k!=='custom');
+    $('accentWrap').classList.toggle('hide', k==='custom');
+    if(k==='custom') updatePreview();
+  }
   (function themes(){
     var box=$('themes');
     Object.keys(THEME_SWATCH).forEach(function(k){
       var d=document.createElement('div'); d.className='theme'+(k===theme?' sel':''); d.style.background=THEME_SWATCH[k];
       d.textContent=k.charAt(0).toUpperCase()+k.slice(1); d.dataset.k=k;
-      d.onclick=function(){theme=k;document.querySelectorAll('.theme').forEach(function(t){t.classList.toggle('sel',t.dataset.k===k);});};
+      d.onclick=function(){selectTheme(k);};
       box.appendChild(d);
     });
   })();
+
+  // custom theme builder
+  function clampHex(h){h=(h||'').replace('#','');if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];return h;}
+  function hx(h){h=clampHex(h);return [parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)];}
+  function toHex(n){n=Math.max(0,Math.min(255,Math.round(n)));return (n<16?'0':'')+n.toString(16);}
+  function lerpHex(a,b,t){var x=hx(a),y=hx(b);return '#'+toHex(x[0]+(y[0]-x[0])*t)+toHex(x[1]+(y[1]-x[1])*t)+toHex(x[2]+(y[2]-x[2])*t);}
+  function rgba(h,al){var x=hx(h);return 'rgba('+x[0]+','+x[1]+','+x[2]+','+al+')';}
+  function buildCustom(){
+    var A=$('cBgA').value, B=$('cBgB').value, ink=$('cInk').value;
+    return {'--bg1':A,'--bg2':lerpHex(A,B,0.34),'--bg3':lerpHex(A,B,0.67),'--bg4':B,
+      '--ink':ink,'--fg':$('cFg').value,'--accent':$('cAccent').value,'--accent2':$('cAccent2').value,
+      '--display':$('cFont').value,'--radius':$('cRadius').value,'--tileshadow':rgba(ink,0.5),
+      decor:$('cDecor').checked?'memphis':'none'};
+  }
+  function updatePreview(){
+    var v=buildCustom(), p=$('cPrev');
+    for(var k in v){ if(k.charAt(0)==='-') p.style.setProperty(k,v[k]); }
+    p.setAttribute('data-decor', v.decor);
+  }
+  function populateCustom(cv){
+    cv=cv||{};
+    if(cv['--bg1'])$('cBgA').value=cv['--bg1']; if(cv['--bg4'])$('cBgB').value=cv['--bg4'];
+    if(cv['--accent'])$('cAccent').value=cv['--accent']; if(cv['--accent2'])$('cAccent2').value=cv['--accent2'];
+    if(cv['--fg'])$('cFg').value=cv['--fg']; if(cv['--ink'])$('cInk').value=cv['--ink'];
+    if(cv['--display'])$('cFont').value=cv['--display']; if(cv['--radius'])$('cRadius').value=cv['--radius'];
+    $('cDecor').checked = cv.decor==='memphis';
+  }
+  ['cBgA','cBgB','cAccent','cAccent2','cFg','cInk','cFont','cRadius','cDecor'].forEach(function(id){
+    var el=$(id); if(el){ el.addEventListener('input',updatePreview); el.addEventListener('change',updatePreview); }
+  });
+
   $('n3').onclick=function(){
-    var custom={}; var acc=$('accent').value;
-    if(acc) custom['--accent']=acc;
-    api('/api/config',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-      theme:theme, custom_theme:custom, weather_enabled:$('wxOn').checked, grid_columns:+$('cols').value
-    })}).then(function(){ return api('/api/launch_home',{method:'POST'}); })
+    var payload={theme:theme, weather_enabled:$('wxOn').checked, grid_columns:+$('cols').value};
+    if(theme==='custom'){ payload.custom_theme=buildCustom(); }
+    else { var c={}; var acc=$('accent').value; if(acc)c['--accent']=acc; payload.custom_theme=c; }
+    api('/api/config',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(){ return api('/api/launch_home',{method:'POST'}); })
       .then(function(){show(4);}).catch(function(){show(4);});
   };
 
@@ -238,8 +323,12 @@
   $('openLauncher').onclick=function(){window.open('/','_blank');};
 
   // preload config
-  api('/api/config').then(function(c){ if(c){ if(c.tv_ip)$('tvip').value=c.tv_ip; if(c.tv_name)$('tvname').value=c.tv_name;
-    if(c.theme)theme=c.theme; } }).catch(function(){});
+  api('/api/config').then(function(c){ if(!c)return;
+    if(c.tv_ip)$('tvip').value=c.tv_ip; if(c.tv_name)$('tvname').value=c.tv_name;
+    if(c.theme) selectTheme(c.theme);
+    if(c.theme==='custom'){ populateCustom(c.custom_theme); updatePreview(); }
+    else if(c.custom_theme && c.custom_theme['--accent']) $('accent').value=c.custom_theme['--accent'];
+  }).catch(function(){});
 })();
 </script>
 </body>
