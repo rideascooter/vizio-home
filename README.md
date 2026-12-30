@@ -38,7 +38,7 @@ The "tiny always-on device" is the only thing you add. Pick whichever fits your 
 ### On a computer (fastest way to try it)
 ```bash
 # Needs Python 3.8+. No pip packages required.
-git clone https://github.com/USER/vizio-home
+git clone https://github.com/rideascooter/vizio-home
 cd vizio-home/server
 python kiosk.py
 ```

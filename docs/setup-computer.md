@@ -4,7 +4,7 @@
 Install Python 3.8+ if you don't have it. Then:
 
 ```bash
-git clone https://github.com/USER/vizio-home
+git clone https://github.com/rideascooter/vizio-home
 cd vizio-home/server
 python kiosk.py
 ```

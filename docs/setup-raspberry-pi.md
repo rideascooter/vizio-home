@@ -8,7 +8,7 @@ Flash Raspberry Pi OS Lite (no desktop needed), enable WiFi + SSH in the imager,
 ## 2. Install
 ```bash
 sudo apt update && sudo apt install -y git python3
-git clone https://github.com/USER/vizio-home
+git clone https://github.com/rideascooter/vizio-home
 cd vizio-home
 bash server/install/linux/install.sh
 ```
