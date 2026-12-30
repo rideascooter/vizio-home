@@ -6,7 +6,10 @@ Vizio SmartCast TVs can't be rooted or debloated, and they won't run apps off a 
 
 Nothing on the TV is modified, rooted, or voided. Everything runs on a separate device on your WiFi, and it's fully reversible — unplug the device and the TV is exactly as it was.
 
-![placeholder: before/after screenshot](docs/img/before-after.png)
+<!-- Add a screenshot of your launcher here once you have one:
+     drop the image at docs/img/before-after.png and uncomment the line below.
+![vizio-home launcher: before SmartCast home vs. after custom launcher](docs/img/before-after.png)
+-->
 
 ---
 
