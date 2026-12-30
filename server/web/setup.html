@@ -42,6 +42,7 @@
   .nav{display:flex;justify-content:space-between;margin-top:8px}
   .hide{display:none}
   code{background:#15131e;padding:2px 6px;border-radius:6px;font-size:.85em}
+  .card a{color:var(--accent2);text-decoration:underline;text-underline-offset:2px}
   .pin{font-size:2rem;font-weight:800;letter-spacing:.3em;text-align:center}
   .custompanel{margin-top:14px}
   .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:10px}
@@ -108,7 +109,7 @@
   <!-- 2: Apps -->
   <div class="card step hide" data-step="2">
     <h2>3 &middot; Add your apps</h2>
-    <p class="hint">SmartCast can't list your apps, so we learn them: on the TV remote, open an app (Netflix, YouTube, etc.), then click <b>Capture</b> and give it a name. Repeat for each app you want on the launcher.</p>
+    <p class="hint"><b>First, open the app on your TV</b> (Netflix, YouTube, etc.) with the TV remote — then come back here and click <b>Capture</b>, and give it a name. SmartCast can't list your apps, so this is how we learn each one. Repeat for every app you want on the launcher.</p>
     <div class="row">
       <button class="sec" id="captureBtn">Capture app open on TV now</button>
     </div>
@@ -167,7 +168,7 @@
       <button class="sec" id="relaunch">Relaunch on TV</button>
       <button class="ghost" id="openLauncher">Preview launcher here</button>
     </div>
-    <p class="hint" style="margin-top:14px">To make this permanent (auto-start on boot), see the install guide for your device: Computer, Raspberry Pi, or ESP32.</p>
+    <p class="hint" style="margin-top:14px">To make this permanent (auto-start on boot), see the install guide for your device: <a href="https://github.com/rideascooter/vizio-home/blob/main/docs/setup-computer.md" target="_blank" rel="noopener">Computer</a>, <a href="https://github.com/rideascooter/vizio-home/blob/main/docs/setup-raspberry-pi.md" target="_blank" rel="noopener">Raspberry Pi</a>, or <a href="https://github.com/rideascooter/vizio-home/blob/main/docs/setup-esp32.md" target="_blank" rel="noopener">ESP32</a>.</p>
   </div>
 </div>
 
